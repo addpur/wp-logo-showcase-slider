@@ -1,14 +1,14 @@
 <?php
 /**
  * Plugin Name: Logo Showcase Slider
- * Plugin URI: https://github.com/addpur/wp-logo-showcase-responsive-slider
+ * Plugin URI: https://github.com/addpur/wp-logo-showcase-slider
  * Description: Responsive logo showcase slider and carousel for WordPress with shortcode and Gutenberg block support.
  * Author: addpur
  * Text Domain: wp-logo-showcase-responsive-slider-slider
  * Domain Path: /languages/
  * Version: 1.0.1
  * Author URI: https://github.com/addpur
- * Update URI: https://github.com/addpur/wp-logo-showcase-responsive-slider
+ * Update URI: https://github.com/addpur/wp-logo-showcase-slider
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 5.8
@@ -156,9 +156,9 @@ if ( function_exists( 'register_block_type' ) ) {
 if ( file_exists( WPLS_DIR . '/includes/plugin-update-checker/plugin-update-checker.php' ) ) {
 	require_once WPLS_DIR . '/includes/plugin-update-checker/plugin-update-checker.php';
 	$wpls_update_checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-		'https://github.com/addpur/wp-logo-showcase-responsive-slider/',
+		'https://github.com/addpur/wp-logo-showcase-slider/',
 		__FILE__,
-		'wp-logo-showcase-responsive-slider'
+		'wp-logo-showcase-slider'
 	);
 	$wpls_update_checker->setBranch( 'main' );
 	$wpls_update_checker->getVcsApi()->enableReleaseAssets();

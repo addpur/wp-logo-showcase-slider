@@ -5,8 +5,12 @@ Responsive logo showcase slider and carousel plugin for WordPress with shortcode
 - **Version:** 1.0.1
 - **Requires WordPress:** 5.8+
 - **Requires PHP:** 7.4+
-- **License:** GPL-2.0-or-later / MIT
-- **Repository:** https://github.com/addpur/wp-logo-showcase-responsive-slider
+- **License:** GPL-2.0-or-later
+- **Repository:** https://github.com/addpur/wp-logo-showcase-slider
+
+## About & License Attribution
+
+**Logo Showcase Slider** is an independent, security-hardened fork maintained by **addpur** under the **GPL-2.0-or-later** license, derived from the original GPLv2 WordPress plugin (*WP Logo Showcase Responsive Slider*). All telemetry/analytics modules, Pro upsells, and third-party promotional assets have been removed.
 
 ## Features
 
@@ -20,7 +24,7 @@ Responsive logo showcase slider and carousel plugin for WordPress with shortcode
 
 ## Installation
 
-1. Upload the plugin folder to `/wp-content/plugins/wp-logo-showcase-responsive-slider/` or install the `.zip` file via **Plugins → Add New → Upload Plugin**.
+1. Upload the plugin folder to `/wp-content/plugins/wp-logo-showcase-slider/` or install the `.zip` file via **Plugins → Add New → Upload Plugin**.
 2. Activate **Logo Showcase Slider** in WordPress Admin.
 3. Add logos under **Logo Showcase → Add New**.
 
@@ -69,4 +73,4 @@ Example with parameters:
 
 ## Releasing Updates (GitHub)
 
-This plugin uses `plugin-update-checker` to check GitHub Releases for `https://github.com/addpur/wp-logo-showcase-responsive-slider`.
+This plugin uses `plugin-update-checker` to check GitHub Releases for `https://github.com/addpur/wp-logo-showcase-slider`.

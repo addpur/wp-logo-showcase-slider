@@ -78,7 +78,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 											<label><?php esc_html_e('Documentation', 'wp-logo-showcase-responsive-slider-slider'); ?></label>
 										</th>
 										<td>
-											<a class="button button-primary" href="https://github.com/addpur/wp-logo-showcase-responsive-slider#readme" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Check Documentation', 'wp-logo-showcase-responsive-slider-slider'); ?></a>
+											<a class="button button-primary" href="https://github.com/addpur/wp-logo-showcase-slider#readme" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Check Documentation', 'wp-logo-showcase-responsive-slider-slider'); ?></a>
 										</td>
 									</tr>
 								</tbody>

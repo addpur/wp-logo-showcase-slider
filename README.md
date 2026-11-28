@@ -2,7 +2,7 @@
 
 Responsive logo showcase slider and carousel plugin for WordPress with shortcode and Gutenberg block support.
 
-- **Version:** 1.0.0
+- **Version:** 1.0.1
 - **Requires WordPress:** 5.8+
 - **Requires PHP:** 7.4+
 - **License:** GPL-2.0-or-later / MIT

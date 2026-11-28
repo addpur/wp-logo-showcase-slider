@@ -49,9 +49,9 @@ add_action( 'init', 'wpls_register_guten_block' );
 function wpls_editor_assets() {
 
 	wp_localize_script( 'wp-block-editor', 'Wplsf_Block', array(
-																'pro_demo_link' => 'https://demo.essentialplugin.com/prodemo/pro-logo-showcase-responsive-slider/',
-																'free_demo_link' => 'https://demo.essentialplugin.com/logo-slider-plugin-demo/',
-																'pro_link' => WPLS_PLUGIN_LINK_UNLOCK,
+																'pro_demo_link' => '',
+																'free_demo_link' => '',
+																'pro_link' => '',
 															));
 }
 add_action( 'enqueue_block_editor_assets', 'wpls_editor_assets' );
@@ -69,7 +69,7 @@ function wpls_add_block_category( $categories ) {
 
 		$categories[] = array(
 							'slug'	=> 'essp_guten_block',
-							'title'	=> __('Essential Plugin Blocks', 'wp-logo-showcase-responsive-slider-slider'),
+							'title'	=> __('Logo Showcase Blocks', 'wp-logo-showcase-responsive-slider-slider'),
 							'icon'	=> null,
 						);
 	}

@@ -16,9 +16,6 @@ class Wpls_Admin {
 
 	function __construct() {
 
-		// Admin init process
-		add_action( 'admin_init', array($this, 'wpls_admin_init_process') );
-
 		// Action to add admin menu
 		add_action( 'admin_menu', array($this, 'wpls_register_menu') );
 
@@ -36,35 +33,6 @@ class Wpls_Admin {
 	}
 
 	/**
-	 * Function to notification transient
-	 * 
-	 * @since 1.0.0
-	 */
-	function wpls_admin_init_process() {
-
-		global $typenow;
-
-		$current_page = isset( $_REQUEST['page'] ) ? wpls_clean( $_REQUEST['page'] ) : '';
-
-		// If plugin notice is dismissed
-		if( isset( $_GET['message'] ) && 'wpls-plugin-notice' == $_GET['message'] && current_user_can( 'install_plugins' ) ) {
-			set_transient( 'wpls_install_notice', true, 604800 );
-		}
-
-		// Redirect to external page for upgrade to menu
-		if( $typenow == WPLS_POST_TYPE ) {
-
-			if( $current_page == 'wpls-premium' ) {
-
-				$tab_url	= add_query_arg( array( 'post_type' => WPLS_POST_TYPE, 'page' => 'wpls-solutions-features', 'tab' => 'wpls_basic_tabs' ), admin_url('edit.php') );
-
-				wp_redirect( $tab_url );
-				exit;
-			}
-		}
-	}
-
-	/**
 	 * Function to add menu
 	 * 
 	 * @since 1.0.0
@@ -72,13 +40,7 @@ class Wpls_Admin {
 	function wpls_register_menu() {
 
 		// How it Work Page
-		add_submenu_page( 'edit.php?post_type='.WPLS_POST_TYPE, __( 'How it works, our plugins and offers', 'wp-logo-showcase-responsive-slider-slider' ), __( 'How It Works', 'wp-logo-showcase-responsive-slider-slider' ), 'manage_options', 'wpls-designs', array( $this, 'wpls_designs_page' ) );
-
-		// Solutions & Features Page
-		add_submenu_page( 'edit.php?post_type='.WPLS_POST_TYPE, __( 'Overview - Logo Showcase Responsive Slider', 'wp-logo-showcase-responsive-slider-slider' ), __( 'Overview', 'wp-logo-showcase-responsive-slider-slider' ), 'manage_options', 'wpls-solutions-features', array( $this, 'wpls_solutions_features_page' ) );
-
-		// Upgrade To PRO Page
-		add_submenu_page( 'edit.php?post_type='.WPLS_POST_TYPE, __( 'Upgrade To PRO - Logo Showcase Responsive Slider', 'wp-logo-showcase-responsive-slider-slider' ), '<span style="color:#2ECC71">'.__( 'Upgrade To PRO', 'wp-logo-showcase-responsive-slider-slider' ).'</span>', 'manage_options', 'wpls-premium', array( $this, 'wpls_premium_page' ) );
+		add_submenu_page( 'edit.php?post_type='.WPLS_POST_TYPE, __( 'How It Works', 'wp-logo-showcase-responsive-slider-slider' ), __( 'How It Works', 'wp-logo-showcase-responsive-slider-slider' ), 'manage_options', 'wpls-designs', array( $this, 'wpls_designs_page' ) );
 	}
 
 	/**
@@ -91,24 +53,6 @@ class Wpls_Admin {
 	}
 
 	/**
-	 * Solutions & Features Page Html
-	 * 
-	 * @since 2.0.11
-	 */
-	function wpls_solutions_features_page() {
-		include_once( WPLS_DIR . '/includes/admin/settings/solution-features/solutions-features.php' );
-	}
-
-	/**
-	 * Getting Started Page Html
-	 * 
-	 * @since 1.0.0
-	 */
-	function wpls_premium_page() {
-		//include_once( WPLS_DIR . '/includes/admin/settings/premium.php' );
-	}
-
-	/**
 	 * Post Settings Metabox
 	 * 
 	 * @since 2.5
@@ -116,10 +60,7 @@ class Wpls_Admin {
 	function wpls_post_sett_metabox( $post_type, $post ) {
 		
 		// Plugin Setting Metabox
-		add_meta_box( 'wpls-post-metabox', __( 'WP Logo Showcase Responsive Slider - Settings', 'wp-logo-showcase-responsive-slider-slider' ), array( $this, 'wpls_post_sett_box_callback' ), WPLS_POST_TYPE, 'normal', 'high' );
-		
-		// Premium Setting Metabox
-		add_meta_box( 'wpls-post-metabox-pro', __( 'More Premium - Settings', 'wp-logo-showcase-responsive-slider-slider' ), array( $this, 'wpls_post_sett_box_callback_pro' ), WPLS_POST_TYPE, 'normal', 'high' );
+		add_meta_box( 'wpls-post-metabox', __( 'Logo Showcase Slider - Settings', 'wp-logo-showcase-responsive-slider-slider' ), array( $this, 'wpls_post_sett_box_callback' ), WPLS_POST_TYPE, 'normal', 'high' );
 	}
 
 	/**
@@ -129,15 +70,6 @@ class Wpls_Admin {
 	 */
 	function wpls_post_sett_box_callback( $post ) {
 		include_once( WPLS_DIR .'/includes/admin/metabox/wpls-post-setting-metabox.php');		
-	}
-	
-	/**
-	 * Function to handle 'premium ' metabox HTML
-	 * 
-	 * @since 2.5
-	 */
-	function wpls_post_sett_box_callback_pro( $post ) {		
-		include_once( WPLS_DIR .'/includes/admin/metabox/wpls-post-setting-metabox-pro.php');
 	}
 
 	/**

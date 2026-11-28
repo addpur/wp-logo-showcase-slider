@@ -2,6 +2,15 @@
 
 All notable changes to **Logo Showcase Slider** will be documented in this file.
 
+## [1.0.1] - 2026-11-28
+
+### Changed
+- **Code Optimization & Cleanup:**
+  - Removed all Pro/Premium upgrade menus (`Overview`, `Upgrade To PRO`), Pro license upsell notices, and Pro metabox sections.
+  - Removed unused upsell templates (`solution-features/`, `premium.php`, `solutions-features-old.php`, `wpls-post-setting-metabox-pro.php`) and external EssentialPlugin/WP.org links.
+  - Replaced the plugin admin menu icon with a custom inline SVG logo icon and updated the Gutenberg block icon to `slides` and block category title to `Logo Showcase Blocks`.
+  - Simplified `How It Works` page layout to a clean single-column view.
+
 ## [1.0.0] - 2026-11-28
 
 ### Added

@@ -37,9 +37,11 @@ function wplss_logo_showcase_post_types() {
 		'use_featured_image'	=> __('Use as logo image', 'wp-logo-showcase-responsive-slider-slider'),
 	));
 
+	$menu_icon = 'data:image/svg+xml;base64,' . base64_encode( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 10h2v4H7zM11 10h2v4h-2zM15 10h2v4h-2z"/></svg>' );
+
 	$args = array(
 		'labels'			=> $labels,
-		'menu_icon'			=> 'dashicons-images-alt2',
+		'menu_icon'			=> $menu_icon,
 		'capability_type'	=> 'post',
 		'public'			=> false,
 		'show_ui'			=> true,

@@ -6,7 +6,7 @@
  * Author: addpur
  * Text Domain: wp-logo-showcase-responsive-slider-slider
  * Domain Path: /languages/
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author URI: https://github.com/addpur
  * Update URI: https://github.com/addpur/wp-logo-showcase-responsive-slider
  * License: GPL-2.0-or-later
@@ -22,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if( ! defined( 'WPLS_VERSION' ) ) {
-	define( 'WPLS_VERSION', '1.0.0' ); // Version of plugin
+	define( 'WPLS_VERSION', '1.0.1' ); // Version of plugin
 }
 if ( ! defined( 'WPLS_SLUG' ) ) {
 	define( 'WPLS_SLUG', 'wp-logo-showcase-responsive-slider' ); // Slug of plugin
@@ -50,26 +50,6 @@ if( ! defined( 'WPLS_CAT_TYPE' ) ) {
 
 if( ! defined( 'WPLS_META_PREFIX' ) ) {
 	define( 'WPLS_META_PREFIX', '_wpls_' ); // Plugin metabox prefix
-}
-
-// if( ! defined( 'WPLS_PLUGIN_BUNDLE_LINK' ) ) {
-// 	define('WPLS_PLUGIN_BUNDLE_LINK', 'https://essentialplugin.com/pricing/?utm_source=WP&utm_medium=Logoshowcase&utm_campaign=Welcome-Screen'); // Plugin link
-// }
-
-// if( ! defined( 'WPLS_PLUGIN_LINK_UNLOCK' ) ) {
-// 	define('WPLS_PLUGIN_LINK_UNLOCK', 'https://essentialplugin.com/essential-plugin-bundle-pricing/?utm_source=WP&utm_medium=Logoshowcase&utm_campaign=Features-PRO'); // Plugin link
-// }
-
-if( ! defined( 'WPLS_PLUGIN_LINK_UPGRADE' ) ) {
-	define('WPLS_PLUGIN_LINK_UPGRADE', 'https://essentialplugin.com/pricing/?utm_source=WP&utm_medium=Logoshowcase&utm_campaign=Upgrade-PRO'); // Plugin Check link
-}
-
-if( ! defined( 'WPLS_PLUGIN_BUNDLE_LINK' ) ) {
-	define('WPLS_PLUGIN_BUNDLE_LINK', 'https://essentialplugin.com/pricing/?utm_source=WP&utm_medium=Logoshowcase&utm_campaign=Welcome-Screen'); // Plugin link
-}
-
-if( ! defined( 'WPLS_PLUGIN_LINK_UNLOCK' ) ) {
-	define('WPLS_PLUGIN_LINK_UNLOCK', 'https://essentialplugin.com/pricing/?utm_source=WP&utm_medium=Logoshowcase&utm_campaign=Features-PRO'); // Plugin link
 }
 
 /**
@@ -138,11 +118,6 @@ function wpls_install() {
 
 	// IMP need to flush rules for custom registered post type
 	flush_rewrite_rules();
-
-	// Deactivate free version
-	if( is_plugin_active('wp-logo-showcase-responsive-slider-pro/logo-showcase.php') ){
-		add_action('update_option_active_plugins', 'wpls_deactivate_free_version');
-	}
 }
 
 /**
@@ -156,54 +131,6 @@ function wpls_uninstall() {
 	// IMP need to flush rules for custom registered post type
 	flush_rewrite_rules();
 }
-
-/**
- * Deactivate free plugin
- * 
- * @since 1.2.4
- */
-function wpls_deactivate_free_version() {
-	deactivate_plugins('wp-logo-showcase-responsive-slider-pro/logo-showcase.php', true);
-}
-
-/**
- * Function to display admin notice of activated plugin.
- * 
- * @since 1.2.4
- */
-function wpls_admin_notice() {
-
-	global $pagenow;
-
-	// If not plugin screen
-	if( 'plugins.php' != $pagenow ) {
-		return;
-	}
-
-	// Check Lite Version
-	$dir = ABSPATH . 'wp-content/plugins/wp-logo-showcase-responsive-slider-pro/logo-showcase.php';
-
-	if( ! file_exists( $dir ) ) {
-		return;
-	}
-
-	$notice_link        = add_query_arg( array('message' => 'wpls-plugin-notice'), admin_url('plugins.php') );
-	$notice_transient   = get_transient( 'wpls_install_notice' );
-
-	// If free plugin exist
-	if( $notice_transient == false && current_user_can( 'install_plugins' ) ) {
-			echo '<div class="updated notice" style="position:relative;">
-					<p>
-						<strong>'.sprintf( esc_html__('Thank you for activating %s', 'wp-logo-showcase-responsive-slider-slider'), 'WP Logo Showcase Responsive Slider').'</strong>.<br/>
-						'.sprintf( esc_html__('It looks like you had PRO version %s of this plugin activated. To avoid conflicts the extra version has been deactivated and we recommend you delete it.', 'wp-logo-showcase-responsive-slider-slider'), '<strong>(<em>WP Logo Showcase Responsive Slider Pro</em>)</strong>' ).'
-					</p>
-					<a href="'.esc_url( $notice_link ).'" class="notice-dismiss" style="text-decoration:none;"></a>
-				</div>';
-	}
-}
-
-// Action to display notice
-add_action( 'admin_notices', 'wpls_admin_notice');
 
 // Functions file
 require_once( WPLS_DIR . '/includes/wpls-functions.php' );

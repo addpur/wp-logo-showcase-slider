@@ -5,7 +5,7 @@
   "version": "1.0",
   "title": "Logo Slider",
   "category": "essp_guten_block",
-  "icon": "images-alt2",
+  "icon": "slides",
   "description": "Display logo in a slider view with various layouts.",
   "example": {},
   "supports": {

@@ -70,10 +70,3 @@ Example with parameters:
 ## Releasing Updates (GitHub)
 
 This plugin uses `plugin-update-checker` to check GitHub Releases for `https://github.com/addpur/wp-logo-showcase-responsive-slider`.
-
-To publish a new update so WordPress Admin receives an automatic update notification:
-1. Update the `Version:` header and `WPLS_VERSION` constant in `logo-showcase.php`.
-2. Update `CHANGELOG.md`.
-3. Commit and push to GitHub (`main` branch).
-4. Create a new **GitHub Release** with a tag matching the new version (e.g. `v1.0.1`).
-5. WordPress Admin will automatically detect the new release and show the **Update Now** button.

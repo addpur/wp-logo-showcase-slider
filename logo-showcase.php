@@ -1,18 +1,20 @@
 <?php
 /**
- * Plugin Name: WP Logo Showcase Responsive Slider and Carousel (Custom)
- * Plugin URI: 
- * Description: Easy to add and display Logo Showcase Responsive Slider on your website. Also added Gutenberg block support. Self-maintained fork with telemetry/analytics removed and security hardened.
- * Author: Self-Maintained
+ * Plugin Name: Logo Showcase Slider
+ * Plugin URI: https://github.com/addpur/wp-logo-showcase-responsive-slider
+ * Description: Responsive logo showcase slider and carousel for WordPress with shortcode and Gutenberg block support.
+ * Author: addpur
  * Text Domain: wp-logo-showcase-responsive-slider-slider
  * Domain Path: /languages/
- * Version: 3.8.8
- * Author URI: 
- * Update URI: false
+ * Version: 1.0.0
+ * Author URI: https://github.com/addpur
+ * Update URI: https://github.com/addpur/wp-logo-showcase-responsive-slider
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 5.8
  * Requires PHP: 7.4
  *
- * @package WP Logo Showcase Responsive Slider
+ * @package Logo Showcase Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -20,7 +22,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if( ! defined( 'WPLS_VERSION' ) ) {
-	define( 'WPLS_VERSION', '3.8.8' ); // Version of plugin
+	define( 'WPLS_VERSION', '1.0.0' ); // Version of plugin
 }
 if ( ! defined( 'WPLS_SLUG' ) ) {
 	define( 'WPLS_SLUG', 'wp-logo-showcase-responsive-slider' ); // Slug of plugin
@@ -223,21 +225,14 @@ if ( function_exists( 'register_block_type' ) ) {
 	require_once( WPLS_DIR . '/includes/admin/supports/blocks/gutenberg-block.php' );
 }
 
-/**
- * Prevent WordPress from checking or applying updates from the original developer / WordPress.org.
- *
- * @param object $transient Update plugins transient object.
- * @return object
- */
-function wpls_disable_upstream_plugin_updates( $transient ) {
-	if ( is_object( $transient ) ) {
-		if ( isset( $transient->response[ WPLS_PLUGIN_BASENAME ] ) ) {
-			unset( $transient->response[ WPLS_PLUGIN_BASENAME ] );
-		}
-		if ( isset( $transient->no_update[ WPLS_PLUGIN_BASENAME ] ) ) {
-			unset( $transient->no_update[ WPLS_PLUGIN_BASENAME ] );
-		}
-	}
-	return $transient;
+// GitHub Plugin Update Checker
+if ( file_exists( WPLS_DIR . '/includes/plugin-update-checker/plugin-update-checker.php' ) ) {
+	require_once WPLS_DIR . '/includes/plugin-update-checker/plugin-update-checker.php';
+	$wpls_update_checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+		'https://github.com/addpur/wp-logo-showcase-responsive-slider/',
+		__FILE__,
+		'wp-logo-showcase-responsive-slider'
+	);
+	$wpls_update_checker->setBranch( 'main' );
+	$wpls_update_checker->getVcsApi()->enableReleaseAssets();
 }
-add_filter( 'site_transient_update_plugins', 'wpls_disable_upstream_plugin_updates' );
